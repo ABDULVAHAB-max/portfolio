@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abdulvahab Aljiwala — Graphic Designer</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --dark: #2f2f2f;
+    --darker: #1e1e1e;
+    --blue: #7bbfd4;
+    --blue-light: #a8d4e3;
+    --blue-dark: #4a8fa5;
+    --off-white: #f0eeea;
+    --muted: #888;
+    --card-bg: #363636;
+    --radius: 14px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Space Grotesk', sans-serif;
+    background: var(--darker);
+    color: var(--off-white);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 3rem;
+    height: 68px;
+    background: rgba(22,22,22,0.95);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(123,191,212,0.12);
+    transition: box-shadow 0.3s;
+  }
+  nav.scrolled {
+    box-shadow: 0 4px 40px rgba(0,0,0,0.4);
+  }
+
+  /* Logo mark */
+  .nav-logo {
+    display: flex; align-items: center; gap: 0.75rem;
+    text-decoration: none;
+  }
+  .nav-logo-mark {
+    width: 38px; height: 38px;
+    border-radius: 10px;
+    background: var(--blue);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #111;
+    letter-spacing: -0.03em;
+    flex-shrink: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .nav-logo-mark::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: rgba(255,255,255,0.15);
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .nav-logo:hover .nav-logo-mark::after { opacity: 1; }
+  .nav-logo-text { display: flex; flex-direction: column; line-height: 1.1; }
+  .nav-logo-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--off-white);
+    letter-spacing: 0.01em;
+  }
+  .nav-logo-role {
+    font-size: 0.68rem;
+    color: var(--blue);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 400;
+  }
+
+  /* Nav center links */
+  .nav-center {
+    display: flex; align-items: center;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(123,191,212,0.1);
+    border-radius: 50px;
+    padding: 0.3rem 0.4rem;
+    gap: 0.15rem;
+  }
+  .nav-links { display: flex; gap: 0; list-style: none; }
+  .nav-links a {
+    color: rgba(240,238,234,0.6);
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    font-weight: 500;
+    padding: 0.45rem 1rem;
+    border-radius: 50px;
+    transition: color 0.2s, background 0.2s;
+    display: block;
+  }
+  .nav-links a:hover {
+    color: var(--off-white);
+    background: rgba(123,191,212,0.1);
+  }
+  .nav-links a.active {
+    color: #111;
+    background: var(--blue);
+  }
+
+  /* Nav right */
+  .nav-right { display: flex; align-items: center; gap: 1rem; }
+  .nav-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #4ade80;
+    box-shadow: 0 0 0 3px rgba(74,222,128,0.2);
+    animation: pulse-dot 2s infinite;
+  }
+  @keyframes pulse-dot {
+    0%, 100% { box-shadow: 0 0 0 3px rgba(74,222,128,0.2); }
+    50% { box-shadow: 0 0 0 6px rgba(74,222,128,0.08); }
+  }
+  .nav-available {
+    font-size: 0.72rem;
+    color: rgba(240,238,234,0.5);
+    letter-spacing: 0.05em;
+  }
+  .nav-hire {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    background: var(--blue);
+    color: #111;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 0.5rem 1.2rem;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .nav-hire:hover { background: var(--blue-light); transform: scale(1.03); }
+  .nav-hire svg { width: 12px; height: 12px; }
+
+  @media (max-width: 768px) {
+    nav { padding: 0 1.25rem; }
+    .nav-center, .nav-right .nav-available, .nav-right .nav-dot { display: none; }
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 8rem 3rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(123,191,212,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-inner {
+    max-width: 1100px; margin: 0 auto; width: 100%;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+  }
+  .hero-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--blue);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .hero-tag::before {
+    content: '';
+    display: block; width: 32px; height: 1px;
+    background: var(--blue);
+  }
+  .hero h1 {
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--blue);
+    display: block;
+  }
+  .hero-desc {
+    font-size: 1.05rem;
+    color: rgba(240,238,234,0.65);
+    max-width: 440px;
+    margin-bottom: 2.5rem;
+    line-height: 1.75;
+  }
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+  }
+  .btn-primary {
+    display: inline-block;
+    padding: 0.8rem 2rem;
+    background: var(--blue);
+    color: var(--darker);
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.03em;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--blue-light); transform: translateY(-1px); }
+  .btn-ghost {
+    display: inline-block;
+    padding: 0.8rem 2rem;
+    border: 1px solid rgba(123,191,212,0.4);
+    color: var(--off-white);
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--blue); background: rgba(123,191,212,0.08); }
+
+  /* HERO VISUAL */
+  .hero-visual {
+    display: flex; justify-content: center; align-items: center;
+    position: relative;
+  }
+  .avatar-ring {
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    border: 2px solid rgba(123,191,212,0.3);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .avatar-inner {
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    background: var(--card-bg);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 5rem;
+    font-weight: 700;
+    color: var(--blue);
+    letter-spacing: -0.05em;
+    border: 1px solid rgba(123,191,212,0.2);
+  }
+  .stat-chip {
+    position: absolute;
+    background: var(--card-bg);
+    border: 1px solid rgba(123,191,212,0.25);
+    border-radius: 50px;
+    padding: 0.5rem 1.2rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .stat-chip.top { top: 10px; right: -20px; color: var(--blue); }
+  .stat-chip.bottom { bottom: 30px; left: -30px; color: rgba(240,238,234,0.7); }
+
+  /* SECTION COMMON */
+  section { padding: 6rem 3rem; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--blue);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .section-label::before {
+    content: '';
+    display: block; width: 24px; height: 1px;
+    background: var(--blue);
+  }
+  .section-title {
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 3rem;
+    line-height: 1.1;
+  }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start;
+  }
+  .about-text p {
+    font-size: 1rem;
+    color: rgba(240,238,234,0.7);
+    line-height: 1.8;
+    margin-bottom: 1.25rem;
+  }
+  .about-quote {
+    border-left: 2px solid var(--blue);
+    padding-left: 1.5rem;
+    margin: 2rem 0;
+    font-size: 1.1rem;
+    font-style: italic;
+    color: rgba(240,238,234,0.85);
+    line-height: 1.7;
+  }
+  .skills-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+  }
+  .skill-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(123,191,212,0.12);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem;
+    transition: border-color 0.2s, transform 0.15s;
+  }
+  .skill-card:hover { border-color: rgba(123,191,212,0.35); transform: translateY(-2px); }
+  .skill-icon {
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+  }
+  .skill-card h4 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+  }
+  .skill-card p {
+    font-size: 0.8rem;
+    color: rgba(240,238,234,0.5);
+  }
+
+  /* WORK */
+  .work-bg { background: var(--dark); }
+  .work-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+  .work-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    border: 1px solid rgba(123,191,212,0.1);
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+    cursor: default;
+  }
+  .work-card:hover { border-color: rgba(123,191,212,0.4); transform: translateY(-3px); }
+  .work-card.wide { grid-column: span 2; }
+  .work-thumb {
+    height: 200px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .work-thumb.blue { background: linear-gradient(135deg, #1a3a4a 0%, #2a5f78 100%); }
+  .work-thumb.red { background: linear-gradient(135deg, #3a1a1a 0%, #7a2a2a 100%); }
+  .work-thumb.green { background: linear-gradient(135deg, #1a3a2a 0%, #2a6a4a 100%); }
+  .work-thumb.gold { background: linear-gradient(135deg, #2a2a1a 0%, #6a5a10 100%); }
+  .work-thumb.navy { background: linear-gradient(135deg, #0a0a1a 0%, #1a1a4a 100%); }
+  .work-thumb.saree { background: linear-gradient(135deg, #3a1a1a 0%, #8a3a2a 100%); }
+  .work-label {
+    position: absolute; bottom: 10px; right: 12px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .work-info { padding: 1.25rem 1.5rem; }
+  .work-info h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+  }
+  .work-info p {
+    font-size: 0.82rem;
+    color: rgba(240,238,234,0.5);
+  }
+  .work-tag {
+    display: inline-block;
+    background: rgba(123,191,212,0.12);
+    color: var(--blue);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.7rem;
+    border-radius: 50px;
+    margin-top: 0.5rem;
+    margin-right: 0.4rem;
+    border: 1px solid rgba(123,191,212,0.2);
+  }
+
+  /* POSTER GALLERY */
+  .poster-scroll {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+  .poster-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    border: 1px solid rgba(123,191,212,0.1);
+    overflow: hidden;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+  .poster-card:hover { transform: scale(1.02); border-color: rgba(123,191,212,0.35); }
+  .poster-thumb {
+    height: 160px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.5rem;
+    position: relative;
+  }
+  .poster-thumb.cake { background: linear-gradient(135deg, #8b0000 0%, #cc2200 100%); }
+  .poster-thumb.perfume { background: linear-gradient(135deg, #1a1a00 0%, #4a4a00 100%); }
+  .poster-thumb.diwali { background: linear-gradient(135deg, #2a1a00 0%, #5a3a00 100%); }
+  .poster-thumb.blackfri { background: linear-gradient(135deg, #000080 0%, #0000cc 100%); }
+  .poster-thumb.baby { background: linear-gradient(135deg, #3a2020 0%, #6a4040 100%); }
+  .poster-thumb.ngc { background: linear-gradient(135deg, #1a2a1a 0%, #2a5a2a 100%); }
+  .poster-info { padding: 0.9rem 1rem; }
+  .poster-info h4 { font-size: 0.88rem; font-weight: 600; margin-bottom: 0.2rem; }
+  .poster-info p { font-size: 0.75rem; color: rgba(240,238,234,0.45); }
+
+  /* COLLAB */
+  .collab-bg { background: var(--dark); }
+  .collab-inner {
+    text-align: center; max-width: 700px; margin: 0 auto;
+  }
+  .collab-inner .section-label { justify-content: center; }
+  .collab-inner .section-label::before { display: none; }
+  .stat-row {
+    display: flex; justify-content: center; gap: 4rem;
+    margin: 3rem 0;
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: var(--blue);
+    display: block;
+    line-height: 1;
+  }
+  .stat-item span:last-child {
+    font-size: 0.8rem;
+    color: rgba(240,238,234,0.5);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 0.35rem;
+    display: block;
+  }
+  .collab-desc {
+    font-size: 1rem;
+    color: rgba(240,238,234,0.65);
+    line-height: 1.8;
+    margin-bottom: 2rem;
+  }
+
+  /* CONTACT */
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start;
+  }
+  .contact-info h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+  .contact-info p {
+    font-size: 0.9rem;
+    color: rgba(240,238,234,0.6);
+    line-height: 1.7;
+    margin-bottom: 2rem;
+  }
+  .contact-items { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-item {
+    display: flex; align-items: center; gap: 1rem;
+    background: var(--card-bg);
+    border: 1px solid rgba(123,191,212,0.12);
+    border-radius: var(--radius);
+    padding: 1rem 1.25rem;
+    text-decoration: none;
+    color: var(--off-white);
+    transition: border-color 0.2s;
+  }
+  .contact-item:hover { border-color: var(--blue); }
+  .ci-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    background: rgba(123,191,212,0.12);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+  .ci-label { font-size: 0.72rem; color: rgba(240,238,234,0.45); text-transform: uppercase; letter-spacing: 0.08em; }
+  .ci-value { font-size: 0.9rem; font-weight: 500; margin-top: 0.1rem; }
+
+  .contact-form-area {
+    display: flex; flex-direction: column; gap: 1rem;
+  }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-group label {
+    font-size: 0.78rem;
+    color: rgba(240,238,234,0.5);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .form-group input,
+  .form-group textarea {
+    background: var(--card-bg);
+    border: 1px solid rgba(123,191,212,0.15);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    color: var(--off-white);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.92rem;
+    outline: none;
+    transition: border-color 0.2s;
+    resize: none;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus { border-color: var(--blue); }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: rgba(240,238,234,0.25); }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 2rem 3rem;
+    border-top: 1px solid rgba(123,191,212,0.1);
+    font-size: 0.78rem;
+    color: rgba(240,238,234,0.3);
+    letter-spacing: 0.05em;
+  }
+  footer span { color: var(--blue); }
+
+  /* DIVIDER */
+  .divider {
+    width: 100%; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(123,191,212,0.2), transparent);
+    margin: 0 auto;
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .hero { padding: 7rem 1.5rem 3rem; }
+    .hero-inner, .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .work-grid { grid-template-columns: 1fr; }
+    .work-card.wide { grid-column: span 1; }
+    .poster-scroll { grid-template-columns: 1fr 1fr; }
+    .hero-visual { display: none; }
+    .stat-row { gap: 2rem; }
+    .skills-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-mark">AA</div>
+    <div class="nav-logo-text">
+      <span class="nav-logo-name">Abdulvahab</span>
+      <span class="nav-logo-role">Graphic Designer</span>
+    </div>
+  </a>
+
+  <div class="nav-center">
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#logos">Logos</a></li>
+      <li><a href="#posters">Posters</a></li>
+      <li><a href="#collab">Collab</a></li>
+    </ul>
+  </div>
+
+  <div class="nav-right">
+    <div class="nav-dot"></div>
+    <span class="nav-available">Available for work</span>
+    <a href="#contact" class="nav-hire">
+      Hire Me
+      <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 10L10 2M10 2H4M10 2v6"/></svg>
+    </a>
+  </div>
+</nav>
+
+<script>
+  const nav = document.getElementById('main-nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 30);
+  });
+  const sections = document.querySelectorAll('section[id]');
+  const navAs = document.querySelectorAll('.nav-links a');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        navAs.forEach(a => {
+          a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id);
+        });
+      }
+    });
+  }, { threshold: 0.5 });
+  sections.forEach(s => io.observe(s));
+</script>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-tag">Available for Projects</div>
+      <h1>
+        Aljiwala
+        <em>Abdulvahab</em>
+      </h1>
+      <p class="hero-desc">
+        Graphic designer from Himmatnagar, Gujarat. I craft logos, posters, and brand identities that resonate, captivate, and communicate effectively.
+      </p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn-primary">Let's Work Together</a>
+        <a href="#logos" class="btn-ghost">View Work</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="avatar-ring">
+        <div class="avatar-inner">AA</div>
+        <div class="stat-chip top">✦ Logo Design</div>
+        <div class="stat-chip bottom">Poster · Branding</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text">
+        <div class="section-label">About Me</div>
+        <h2 class="section-title">Design is more than<br>aesthetics.</h2>
+        <p>I'm Abdulvahab — a graphic designer passionate about creating visual work that goes beyond just looking good. Every design I create carries a brand's essence, values, and story.</p>
+        <blockquote class="about-quote">
+          "With creativity as my strong suit and innovation as my tool, I am dedicated to crafting visual output that resonate, captivate, and communicate effectively."
+        </blockquote>
+        <p>My mission is to leave a positive mark on the world, one design at a time. I work with clients across Gujarat to bring their creative ideas to life.</p>
+      </div>
+      <div>
+        <div class="section-label" style="margin-bottom: 1.5rem;">What I Do</div>
+        <div class="skills-grid">
+          <div class="skill-card">
+            <div class="skill-icon">🎨</div>
+            <h4>Logo Design</h4>
+            <p>Unique identities for every brand</p>
+          </div>
+          <div class="skill-card">
+            <div class="skill-icon">📢</div>
+            <h4>Poster Design</h4>
+            <p>Eye-catching promotional visuals</p>
+          </div>
+          <div class="skill-card">
+            <div class="skill-icon">📱</div>
+            <h4>Social Media</h4>
+            <p>Content for digital platforms</p>
+          </div>
+          <div class="skill-card">
+            <div class="skill-icon">🏷️</div>
+            <h4>Brand Identity</h4>
+            <p>Complete visual brand systems</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- LOGO WORK -->
+<section id="logos" class="work-bg">
+  <div class="container">
+    <div class="section-label">Portfolio</div>
+    <h2 class="section-title">Logo Designs</h2>
+    <div class="work-grid">
+      <div class="work-card">
+        <div class="work-thumb blue">👶</div>
+        <div class="work-info">
+          <h3>New Baby & General Collection</h3>
+          <p>Baby products shop logo — playful, warm, and family-friendly identity</p>
+          <span class="work-tag">Baby Brand</span>
+          <span class="work-tag">Retail</span>
+        </div>
+      </div>
+      <div class="work-card">
+        <div class="work-thumb" style="background: linear-gradient(135deg, #1a1030 0%, #3a2860 100%);">👗</div>
+        <div class="work-info">
+          <h3>Liceria Boutique</h3>
+          <p>Luxury fashion boutique — elegant monogram with floral wreath detailing</p>
+          <span class="work-tag">Fashion</span>
+          <span class="work-tag">Luxury</span>
+        </div>
+      </div>
+      <div class="work-card">
+        <div class="work-thumb saree">🥻</div>
+        <div class="work-info">
+          <h3>The Saree House</h3>
+          <p>Traditional Indian fashion brand — bold serif type with saree silhouette illustration</p>
+          <span class="work-tag">Fashion</span>
+          <span class="work-tag">Traditional</span>
+        </div>
+      </div>
+      <div class="work-card">
+        <div class="work-thumb" style="background: linear-gradient(135deg, #1a1a30 0%, #4a3a70 100%);">📈</div>
+        <div class="work-info">
+          <h3>The Share Market</h3>
+          <p>Finance & investment brand — circular logo with mountain chart and sunset motif</p>
+          <span class="work-tag">Finance</span>
+          <span class="work-tag">Investment</span>
+        </div>
+      </div>
+      <div class="work-card">
+        <div class="work-thumb" style="background: linear-gradient(135deg, #0a1a0a 0%, #1a4a1a 100%);">🇮🇳</div>
+        <div class="work-info">
+          <h3>Gujarat State Logo</h3>
+          <p>Cultural heritage illustration — iconic landmarks, traditions, and state symbols</p>
+          <span class="work-tag">Cultural</span>
+          <span class="work-tag">Heritage</span>
+        </div>
+      </div>
+      <div class="work-card">
+        <div class="work-thumb" style="background: linear-gradient(135deg, #2a1a0a 0%, #5a3a1a 100%);">✨</div>
+        <div class="work-info">
+          <h3>Skin Glow Laser & Wellness</h3>
+          <p>Beauty & wellness clinic — feminine, minimal lotus emblem in soft warm tones</p>
+          <span class="work-tag">Beauty</span>
+          <span class="work-tag">Wellness</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- POSTER WORK -->
+<section id="posters">
+  <div class="container">
+    <div class="section-label">Portfolio</div>
+    <h2 class="section-title">Poster & Social Media<br>Designs</h2>
+    <div class="poster-scroll">
+      <div class="poster-card">
+        <div class="poster-thumb cake">🎂</div>
+        <div class="poster-info">
+          <h4>Minaxi Cake House</h4>
+          <p>Discount offer — 20% off sale poster</p>
+        </div>
+      </div>
+      <div class="poster-card">
+        <div class="poster-thumb perfume">🌟</div>
+        <div class="poster-info">
+          <h4>Gold Ember Parfum</h4>
+          <p>Luxury fragrance product ad</p>
+        </div>
+      </div>
+      <div class="poster-card">
+        <div class="poster-thumb" style="background: linear-gradient(135deg, #101828 0%, #1a2a50 100%);">📲</div>
+        <div class="poster-info">
+          <h4>Digital Marketing Ad</h4>
+          <p>Social media agency promo</p>
+        </div>
+      </div>
+      <div class="poster-card">
+        <div class="poster-thumb diwali">🪔</div>
+        <div class="poster-info">
+          <h4>Happy Diwali</h4>
+          <p>Festival greeting for client brand</p>
+        </div>
+      </div>
+      <div class="poster-card">
+        <div class="poster-thumb blackfri">🛍️</div>
+        <div class="poster-info">
+          <h4>Black Friday Sale</h4>
+          <p>Special limited offer — 50% off</p>
+        </div>
+      </div>
+      <div class="poster-card">
+        <div class="poster-thumb" style="background: linear-gradient(135deg, #0a1a0a 0%, #1a3a1a 100%);">🌿</div>
+        <div class="poster-info">
+          <h4>N.G.C Professional</h4>
+          <p>Hair care product promotion</p>
+        </div>
+      </div>
+      <div class="poster-card">
+        <div class="poster-thumb baby" style="background: linear-gradient(135deg, #2a1a1a 0%, #7a4444 100%);">☂️</div>
+        <div class="poster-info">
+          <h4>Baby Collection</h4>
+          <p>Raincoat & umbrella sale poster</p>
+        </div>
+      </div>
+      <div class="poster-card">
+        <div class="poster-thumb" style="background: linear-gradient(135deg, #100a20 0%, #2a1a50 100%);">💄</div>
+        <div class="poster-info">
+          <h4>Ami Lip Butter</h4>
+          <p>Homemade beauty product</p>
+        </div>
+      </div>
+      <div class="poster-card">
+        <div class="poster-thumb" style="background: linear-gradient(135deg, #0a0a1a 0%, #1a1a4a 100%);">👔</div>
+        <div class="poster-info">
+          <h4>Honest Fashion</h4>
+          <p>Re-grand opening event invite</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- COLLAB -->
+<section id="collab" class="collab-bg">
+  <div class="container">
+    <div class="collab-inner">
+      <div class="section-label">Collaboration</div>
+      <h2 class="section-title" style="font-size: clamp(1.8rem, 3vw, 2.4rem); margin-bottom: 1.5rem;">Clients from all over Gujarat</h2>
+      <p class="collab-desc">
+        I have collaborated with many clients across Gujarat — from fashion boutiques and food businesses to wellness clinics and finance brands — producing award-winning design work that delivers real results.
+      </p>
+      <div class="stat-row">
+        <div class="stat-item">
+          <span class="stat-num">15+</span>
+          <span>Logo Projects</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">20+</span>
+          <span>Poster Designs</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">100%</span>
+          <span>Client Satisfaction</span>
+        </div>
+      </div>
+      <a href="#contact" class="btn-primary">Start a Project</a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="section-label">Contact</div>
+    <h2 class="section-title">Let's work together</h2>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>Ready to bring your ideas to life?</h3>
+        <p>Let's collaborate and turn your ideas into irresistible, eye-catching visual content. Contact me today to discuss your project.</p>
+        <div class="contact-items">
+          <a href="tel:9429976404" class="contact-item">
+            <div class="ci-icon">📞</div>
+            <div>
+              <div class="ci-label">Phone</div>
+              <div class="ci-value">+91 94299 76404</div>
+            </div>
+          </a>
+          <a href="mailto:aljiwalaabdul@gmail.com" class="contact-item">
+            <div class="ci-icon">✉️</div>
+            <div>
+              <div class="ci-label">Email</div>
+              <div class="ci-value">aljiwalaabdul@gmail.com</div>
+            </div>
+          </a>
+          <div class="contact-item">
+            <div class="ci-icon">📍</div>
+            <div>
+              <div class="ci-label">Address</div>
+              <div class="ci-value">Near Sarvodaya Bank, Pologround, Himmatnagar – 383001, Gujarat</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form-area">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="Enter your name">
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="your@email.com">
+        </div>
+        <div class="form-group">
+          <label>Project Type</label>
+          <input type="text" placeholder="Logo, Poster, Branding...">
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea rows="4" placeholder="Tell me about your project..."></textarea>
+        </div>
+        <a href="mailto:aljiwalaabdul@gmail.com" class="btn-primary" style="text-align: center;">Send Message →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Designed & developed for <span>Aljiwala Abdulvahab</span> · Graphic Designer · Himmatnagar, Gujarat
+</footer>
+
+</body>
+</html>
